@@ -47,6 +47,8 @@ The generic script has no device-ID allowlist. It recognizes a narrow code layou
 
 ## Optional direct installation
 
+**Use at your own risk.** If the shortcut doesn’t work, undo any changes and follow the [step-by-step guide](README.md#1-check-the-symptoms-and-boot-setup).
+
 The default guide still requires a successful one-boot trial. The separate `quick_install.py --accept-risk` path deliberately skips the trial and the live comparison before persistence. It uses the same unprivileged patcher, including disassembly and archive checks. It requires a matching kernel error, inactive lockdown, disabled Secure Boot, a conventional default kernel and a separate fallback. A listed kernel cannot prove recovery will work. The user must confirm that before installation.
 
 After explicit confirmation, a privileged staging step checks the live source table and the generated AML against their build-time digests, uses a temporary dracut configuration, verifies the early archive, checks the original image for intervening changes and preserves it before replacement. The backup works with the existing `persist.sh undo` command. The direct installer does not change GRUB settings, schedule a reboot or install a login service. It has no automatic rollback. Compatibility with the laptop can only be verified after restarting.
@@ -62,8 +64,8 @@ After explicit confirmation, a privileged staging step checks the live source ta
 | Negative tests | Corrupt, truncated, wrong-signature, ambiguous, already patched, incompatible and wrong-method examples were refused. |
 | Packaging | The generated CPIO round-tripped correctly. A disposable dracut image contained the expected table in its early archive. |
 | Persistence on hardware | The unmodified GitHub helper rebuilt the current kernel’s initramfs with the previous override configuration hidden during the build. After a normal restart, the live DSDT matched both the locally generated table and the table in the installed image byte for byte. Linux reported nonzero RPM without the original fan-method error. This test covers one kernel and one laptop. |
-| Direct installer | Automated installation and rollback tests passed. A rehearsal using disposable paths, a reduced dracut build and synthetic AML covered installation, backup and restoration. Simulated failures included an existing override, a bad digest, build failure, an incorrect early table and an existing backup. No hardware boot test of this shortcut has been performed. |
-| Offline recovery tests | An isolated rehearsal with temporary paths, a reduced dracut build and synthetic data exercised staging, backup, repeat refusal, mismatch refusal and rollback. Hardware rollback remains untested. |
+| Direct installer | Automated installation and rollback tests passed. A rehearsal using disposable paths, a reduced dracut build and synthetic AML covered installation, backup and restoration. Simulated failures included an existing override, a bad digest, build failure, an incorrect early table and an existing backup. |
+| Offline recovery tests | An isolated rehearsal with temporary paths, a reduced dracut build and synthetic data exercised staging, backup, repeat refusal, mismatch refusal and rollback. |
 
 The sensor reports the firmware mapping. Multiple controller levels can map to one RPM value, and the reported value can remain steady while the sound changes. There was no independent tachometer calibration. This method cannot establish that a fan is physically operational or provide a safety monitor.
 

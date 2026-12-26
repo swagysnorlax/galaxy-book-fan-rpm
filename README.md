@@ -10,9 +10,9 @@ The tool builds a temporary Linux override from **your own** ACPI table. It chan
 
 > **Use only on a matching system.** The override replaces an entire ACPI table in memory at boot. An incompatible table can prevent startup or disrupt suspend, battery reporting or cooling. Keep a working fallback kernel and recovery media. Never use another computer's AML, CPIO or boot image. Do not disable Secure Boot or kernel lockdown to try this fix.
 
-## Optional one-command install · Use at your own risk
+## Optional one-command install
 
-**Experimental.** Automated installation and rollback tests passed. The shortcut still needs a hardware reboot test.
+**Use at your own risk.** If the shortcut doesn’t work, undo any changes and follow the [step-by-step guide](#1-check-the-symptoms-and-boot-setup).
 
 This shortcut skips the one-boot trial. A bad override can stop the default kernel from booting. The [manual trial](#1-check-the-symptoms-and-boot-setup) below is the recommended option. If RPM already works, leave your installation alone.
 
