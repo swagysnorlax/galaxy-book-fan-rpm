@@ -8,3 +8,5 @@
 !/persist.sh
 !/tests/
 !/tests/test_fix.py
+!/quick_install.py
+!/tests/test_quick.py

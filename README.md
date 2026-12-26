@@ -10,6 +10,33 @@ The tool builds a temporary Linux override from **your own** ACPI table. It chan
 
 > **Use only on a matching system.** The override replaces an entire ACPI table in memory at boot. An incompatible table can prevent startup or disrupt suspend, battery reporting or cooling. Keep a working fallback kernel and recovery media. Never use another computer's AML, CPIO or boot image. Do not disable Secure Boot or kernel lockdown to try this fix.
 
+## Optional one-command install · Use at your own risk
+
+**Experimental, tested offline only.** This shortcut skips the one-boot trial. A bad override can stop the default kernel from booting. The [manual trial](#1-check-the-symptoms-and-boot-setup) below is the recommended option. If RPM already works, leave your installation alone.
+
+For Fedora Workstation with a separate writable `/boot`, standard GRUB entries and dracut, download and extract this repository. Read `quick_install.py` and `rpm_fix.py`, then open a terminal in the extracted folder as a regular user. Keep recovery media and make sure you can boot a different kernel from GRUB. Check for an official fix first.
+
+```bash
+python3 -I quick_install.py --accept-risk
+```
+
+1. The installer checks the platform and boot layout. It may ask for your sudo password and offer missing packages through DNF. It stops on unsupported settings, a working nonzero reading, a missing fan error, or incompatible firmware.
+2. **Before typing `INSTALL`**, save the printed rollback command somewhere accessible after a failed boot. Verify the listed fallback works, the fan is physically spinning despite a broken reading, and no updates or previous overrides are active. Anything other than `INSTALL` cancels the boot change.
+3. After the success message, restart normally. No GRUB edit, automatic restart, startup task or second installation command is required. Only the current default kernel's initramfs is replaced. Its original stays alongside it with the suffix `.before-fan-rpm`.
+
+### Quick verification
+
+After restart, check `sensors` while the fan is spinning. Also check charging, battery reporting and suspend/resume. For a byte comparison between the installed early table and the active one, run the following optional checks in Bash.
+
+```bash
+sudo bash -o pipefail -c 'cpio --quiet -i --to-stdout kernel/firmware/acpi/dsdt.aml < "/boot/initramfs-$(uname -r).img" | cmp - /sys/firmware/acpi/tables/DSDT' && echo "Tables match"
+sudo journalctl -k -b --no-pager | grep -Ei 'Table Upgrade|DSDT.*override|FAN[0-9]+\._FST|AE_AML_OPERAND_TYPE'
+```
+
+Expect a table match and no recurring fan-method error. The shortcut deletes its temporary build files, so the manual guide's local build verification does not apply.
+
+**If startup fails**, choose the untouched fallback kernel from GRUB and run the saved rollback command from the project directory. **If Fedora starts but the reading still fails or other behavior changes**, restore the original image the same way. Restart normally before attempting the manual trial. If the shortcut refused a safety check, resolve the cause first. Do not force a patch. See [rollback](#rollback-and-firmware-updates) for details.
+
 ## 1. Check the symptoms and boot setup
 
 These instructions cover Fedora with Bash, GRUB, dracut and a separate, writable `/boot` partition. Use a standard kernel and separate initramfs. Stop if you use a unified kernel image, a different boot layout, an existing custom ACPI override, or cannot recover from a failed boot.
