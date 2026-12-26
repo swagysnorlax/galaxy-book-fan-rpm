@@ -1,0 +1,10 @@
+# Allow only the reviewed release files in a fresh checkout.
+*
+!/.gitignore
+!/README.md
+!/REPORT.md
+!/GITHUB.md
+!/rpm_fix.py
+!/persist.sh
+!/tests/
+!/tests/test_fix.py
