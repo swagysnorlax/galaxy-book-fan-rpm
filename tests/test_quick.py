@@ -38,6 +38,17 @@ class FastPath(unittest.TestCase):
             self.assertEqual(list(quick.entries(BOOT.replace("old", bad))), ["current"])
         self.assertEqual(list(quick.entries(BOOT.replace("old.img", "wrong.img"))), ["current"])
 
+    def test_tuned_suffix(self):
+        info = BOOT.replace('.img"', '.img $tuned_initrd"')
+        for env in ["", "tuned_initrd=", "saved_entry=example\ntuned_initrd="]:
+            with patch.object(quick, "capture", return_value=env):
+                self.assertEqual(list(quick.entries(info)), ["current", "old"])
+                self.assertFalse(list(quick.entries(info.replace("$tuned_initrd", "$tuned_initrd extra"))))
+        with patch.object(quick, "capture", return_value="tuned_initrd=/extra.img"):
+            with self.assertRaises(ValueError):
+                list(quick.entries(info))
+        self.assertFalse(list(quick.entries(info.replace("$tuned_initrd", "$other"))))
+
     def test_preflight_refusals(self):
         for answers in [["SecureBoot enabled"], ["unknown"],
                         ["SecureBoot disabled", "--help"],

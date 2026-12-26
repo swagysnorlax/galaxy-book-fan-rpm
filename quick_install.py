@@ -45,6 +45,10 @@ def check_log(log):
 
 def entries(info):
     # Accept only conventional Fedora kernel/initramfs pairs on separate /boot.
+    if "$tuned_initrd" in info:
+        env = capture("sudo", "grub2-editenv", "-", "list")
+        require(not re.search(r"(?m)^tuned_initrd=.+$", env),
+                "TuneD loads an extra initrd. Use the manual guide.")
     for block in re.split(r"(?m)^index=", info):
         fields = {}
         for line in block.splitlines():
@@ -54,7 +58,8 @@ def entries(info):
         match = re.fullmatch(r"/boot/vmlinuz-(" + RELEASE + ")", fields.get("kernel", ""))
         if match:
             name = match[1]
-            if not name.startswith("0-rescue") and fields.get("initrd") == f"/boot/initramfs-{name}.img":
+            image = f"/boot/initramfs-{name}.img"
+            if not name.startswith("0-rescue") and fields.get("initrd") in (image, image + " $tuned_initrd"):
                 yield name
 
 
