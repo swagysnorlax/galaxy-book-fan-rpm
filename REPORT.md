@@ -2,6 +2,8 @@
 
 ## Summary
 
+**Tested on Samsung Galaxy Book2 Pro 360 running Fedora Linux 45 (Workstation Edition).** The one-boot trial restored changing RPM readings. The optional persistence helper was tested offline only.
+
 On an affected Galaxy Book, the fan could be heard changing speed while Linux reported zero. The kernel failed inside the ACPI fan status method. A one-boot DSDT override corrected the operand used in the speed calculation. Linux then reported more than one nonzero RPM value, and the original fan-method error stopped recurring during the trial.
 
 The patch changes the value returned to Linux. It does not set a fan target, change power profiles, write embedded-controller registers or flash the BIOS. The published package contains no firmware image, model-specific boot configuration or personal system logs.

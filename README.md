@@ -1,5 +1,7 @@
 # Samsung Galaxy Book fan RPM reporting on Linux
 
+**Tested on Samsung Galaxy Book2 Pro 360 running Fedora Linux 45 (Workstation Edition).** The one-boot trial restored changing RPM readings. The optional persistence helper was tested offline only.
+
 This project fixes one specific ACPI fan-status error. On affected laptops the fan is audibly spinning, yet Linux reports **0 RPM** or fails to read the speed. The kernel log mentions `FAN0._FST`, `Add` and `AE_AML_OPERAND_TYPE`.
 
 The tool builds a temporary Linux override from **your own** ACPI table. It changes how Linux reads a fan level. Samsung firmware still controls cooling. The result is a **nominal RPM estimate** for the selected level, so it cannot confirm that a fan is physically turning.
