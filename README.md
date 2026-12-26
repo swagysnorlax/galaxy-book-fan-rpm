@@ -12,7 +12,9 @@ The tool builds a temporary Linux override from **your own** ACPI table. It chan
 
 ## Optional one-command install · Use at your own risk
 
-**Experimental, tested offline only.** This shortcut skips the one-boot trial. A bad override can stop the default kernel from booting. The [manual trial](#1-check-the-symptoms-and-boot-setup) below is the recommended option. If RPM already works, leave your installation alone.
+**Experimental.** Automated installation and rollback tests passed. The shortcut still needs a hardware reboot test.
+
+This shortcut skips the one-boot trial. A bad override can stop the default kernel from booting. The [manual trial](#1-check-the-symptoms-and-boot-setup) below is the recommended option. If RPM already works, leave your installation alone.
 
 For Fedora Workstation with a separate writable `/boot`, standard GRUB entries and dracut, download and extract this repository. Read `quick_install.py` and `rpm_fix.py`, then open a terminal in the extracted folder as a regular user. Keep recovery media and make sure you can boot a different kernel from GRUB. Check for an official fix first.
 

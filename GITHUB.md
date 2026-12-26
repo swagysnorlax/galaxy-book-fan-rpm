@@ -26,7 +26,7 @@ The one-boot trial restored changing RPM readings on an affected system. The rea
 
 **Start with the README.** Download the source, review the scripts and run the compatibility check. Generate your own archive locally and test it for one boot. An optional Fedora/dracut helper is included for the tested kernel, along with rollback instructions.
 
-**Optional one-command installation:** After reviewing the extracted source, run `python3 -I quick_install.py --accept-risk` from its folder. This experimental shortcut skips the trial boot. It has only been tested offline. Save the rollback command and confirm you can boot the fallback kernel before typing `INSTALL`. Restart normally after installation. The manual trial remains recommended.
+**Optional one-command installation:** After reviewing the extracted source, run `python3 -I quick_install.py --accept-risk` from its folder. This experimental shortcut skips the trial boot. Automated installation and rollback tests passed. The shortcut still needs a hardware reboot test. Save the rollback command and confirm you can boot the fallback kernel before typing `INSTALL`. Restart normally after installation. The manual trial remains recommended.
 
 The override replaces an ACPI table at boot. Keep a working fallback kernel. Do not disable security features, force a failed check, or install someone else's table.
 
