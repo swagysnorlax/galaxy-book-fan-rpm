@@ -1,6 +1,6 @@
 # Samsung Galaxy Book fan RPM reporting on Linux
 
-**Tested on Samsung Galaxy Book2 Pro 360 running Fedora Linux 45 (Workstation Edition).** The one-boot trial restored changing RPM readings. The optional persistence helper was tested offline only.
+**Tested on Samsung Galaxy Book2 Pro 360 running Fedora Linux 45 (Workstation Edition).** The one-boot trial restored RPM reporting. After installation with `persist.sh` and a normal restart, the fan reading remained available. Rollback was tested offline only.
 
 This project fixes one specific ACPI fan-status error. On affected laptops the fan is audibly spinning, yet Linux reports **0 RPM** or fails to read the speed. The kernel log mentions `FAN0._FST`, `Add` and `AE_AML_OPERAND_TYPE`.
 

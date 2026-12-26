@@ -2,7 +2,7 @@
 
 ## Summary
 
-**Tested on Samsung Galaxy Book2 Pro 360 running Fedora Linux 45 (Workstation Edition).** The one-boot trial restored changing RPM readings. The optional persistence helper was tested offline only.
+**Tested on Samsung Galaxy Book2 Pro 360 running Fedora Linux 45 (Workstation Edition).** The one-boot trial restored RPM reporting. After installation with `persist.sh` and a normal restart, the fan reading remained available. Rollback was tested offline only.
 
 On an affected Galaxy Book, the fan could be heard changing speed while Linux reported zero. The kernel failed inside the ACPI fan status method. A one-boot DSDT override corrected the operand used in the speed calculation. Linux then reported more than one nonzero RPM value, and the original fan-method error stopped recurring during the trial.
 
@@ -55,7 +55,8 @@ The generic script has no device-ID allowlist. It recognizes a narrow code layou
 | Published generator | Reproduced the previously tested patched AML byte for byte using the original local input. No real table is distributed. |
 | Negative tests | Corrupt, truncated, wrong-signature, ambiguous, already patched, incompatible and wrong-method examples were refused. |
 | Packaging | The generated CPIO round-tripped correctly. A disposable dracut image contained the expected table in its early archive. |
-| Persistence helper | An isolated rehearsal with temporary paths, a reduced dracut build and synthetic data exercised staging, backup, repeat refusal, mismatch refusal and rollback. The public helper has not been boot-tested end to end. |
+| Persistence on hardware | The unmodified GitHub helper rebuilt the current kernel’s initramfs with the previous override configuration hidden during the build. After a normal restart, the live DSDT matched both the locally generated table and the table in the installed image byte for byte. Linux reported nonzero RPM without the original fan-method error. This test covers one kernel and one laptop. |
+| Offline recovery tests | An isolated rehearsal with temporary paths, a reduced dracut build and synthetic data exercised staging, backup, repeat refusal, mismatch refusal and rollback. Hardware rollback remains untested. |
 
 The sensor reports the firmware mapping. Multiple controller levels can map to one RPM value, and the reported value can remain steady while the sound changes. There was no independent tachometer calibration. This method cannot establish that a fan is physically operational or provide a safety monitor.
 
